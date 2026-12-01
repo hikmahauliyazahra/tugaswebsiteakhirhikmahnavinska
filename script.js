@@ -36,3 +36,21 @@ window.addEventListener('scroll', () => {
   });
   navItems.forEach(link => link.classList.toggle('active', link.getAttribute('href') === '#' + current));
 }, { passive: true });
+
+const bubbleField = document.createElement('div');
+bubbleField.className = 'bubble-field';
+document.body.prepend(bubbleField);
+
+const bubbleColors = ['sage', 'peach', 'yellow'];
+for (let i = 0; i < 14; i++) {
+  const bubble = document.createElement('span');
+  const size = 18 + Math.random() * 48;
+  bubble.className = `floating-bubble ${bubbleColors[i % bubbleColors.length]}`;
+  bubble.style.width = `${size}px`;
+  bubble.style.height = `${size}px`;
+  bubble.style.left = `${Math.random() * 96}%`;
+  bubble.style.animationDuration = `${10 + Math.random() * 14}s`;
+  bubble.style.animationDelay = `${-Math.random() * 16}s`;
+  bubble.style.setProperty('--drift', `${-50 + Math.random() * 100}px`);
+  bubbleField.appendChild(bubble);
+}
